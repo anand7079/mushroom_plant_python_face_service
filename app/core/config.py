@@ -1,12 +1,11 @@
 import os
 
-from dotenv import load_dotenv
-from pydantic import BaseModel, Field, field_validator
-
-load_dotenv()
+from pydantic import Field, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseModel):
+
+class Settings(BaseSettings):
     app_name: str = Field(default="MASHCOD Face Verification Service")
     app_env: str = Field(default="local")
     api_v1_prefix: str = Field(default="/api/v1")
@@ -88,8 +87,15 @@ class Settings(BaseModel):
             raise ValueError("MATCHING_THRESHOLD must be between 0 and 1")
         return value
 
-    model_config = {"env_prefix": "", "extra": "ignore"}
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
 
+
+
+    @model_validator(mode="after")
+    def require_production_service_key(self):
+        if self.app_env.lower() == "production" and self.service_api_key == "dev-api-key-change-me":
+            raise ValueError("Set a unique SERVICE_API_KEY for production")
+        return self
 
 settings = Settings()
 
