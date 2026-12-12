@@ -2,6 +2,7 @@ services:
   - type: web
     name: mashcod-python-face-service
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health

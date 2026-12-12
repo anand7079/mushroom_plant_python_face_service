@@ -1,6 +1,6 @@
 # Render deployment: Python face service
 
-This service deploys as a Render Docker web service from this repository. render.yaml configures the service, HTTP health check, production mode, and a secret API key prompt. The Docker build installs pinned Python dependencies and fetches the SFace ONNX weight from the OpenCV Zoo model mirror, verifying its SHA-256 before the image is built. No model weights or secrets are committed to Git.
+This service deploys as a Render Docker web service from this repository. The Blueprint explicitly selects the Free plan for this demo; Free web services spin down after 15 minutes idle and can take about one minute to wake. render.yaml configures the service, HTTP health check, production mode, and a secret API key prompt. The Docker build installs pinned Python dependencies and fetches the SFace ONNX weight from the OpenCV Zoo model mirror, verifying its SHA-256 before the image is built. No model weights or secrets are committed to Git.
 
 ## Deploy
 
